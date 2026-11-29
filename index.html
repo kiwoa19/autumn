@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>lastone</title>
+<meta name="theme-color" content="#CFE8FF">
+<meta name="format-detection" content="telephone=no">
+<!-- Tries css/styles.css first, then styles.css next to index.html (works even if folders were flattened) -->
+<link rel="stylesheet" href="css/styles.css" onerror="this.onerror=null;this.href='styles.css'">
+</head>
+<body>
+
+<!-- ===== SECTION 2: INTRO SCREEN (HTML) — START ===== -->
+<section id="intro" aria-label="Welcome">
+  <div id="typed" aria-live="polite"></div>
+  <button id="cue" type="button"><span id="cueText"></span>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
+</section>
+<!-- ===== SECTION 2: INTRO SCREEN (HTML) — END ===== -->
+
+<!-- ===== SECTION 3: CIRCULAR REVEAL TRANSITION (HTML) — START ===== -->
+<main id="stage" aria-label="Main">
+<div id="content">
+<!-- ===== SECTION 3: CIRCULAR REVEAL TRANSITION (HTML) — END ===== -->
+
+  <!-- ===== SECTION 4: TOP TEXT REVEAL (HTML) — START ===== -->
+  <header><h1 id="title"></h1><div id="top"></div></header>
+  <!-- ===== SECTION 4: TOP TEXT REVEAL (HTML) — END ===== -->
+
+  <!-- ===== SECTION 5: VIDEO & DOWNLOAD (HTML) — START ===== -->
+  <section class="box lift"><video id="vid" controls playsinline webkit-playsinline preload="metadata"></video>
+    <div class="row"><small id="vhint"></small><a class="btn" id="vdl" href="#" download></a></div></section>
+  <!-- ===== SECTION 5: VIDEO & DOWNLOAD (HTML) — END ===== -->
+
+  <!-- ===== SECTION 6: SPOTIFY PLAYLIST (HTML) — START ===== -->
+  <section class="box lift sp"><a class="art" id="spa" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><svg width="44" height="44" viewBox="0 0 24 24" fill="#fff"><path d="M12 0a12 12 0 100 24 12 12 0 000-24zm5.5 17.3a.75.75 0 01-1 .25c-2.8-1.7-6.3-2.1-10.4-1.1a.75.75 0 11-.3-1.5c4.5-1 8.4-.6 11.5 1.3.35.2.45.65.2 1zm1.5-3.3a.9.9 0 01-1.2.3c-3.2-2-8-2.5-11.8-1.4a.9.9 0 11-.5-1.7c4.3-1.3 9.6-.7 13.2 1.6.4.2.5.8.3 1.2zm.1-3.4C15.3 8.3 9 8.1 5.4 9.2a1.1 1.1 0 11-.6-2.1c4.2-1.2 11.2-1 15.6 1.6a1.1 1.1 0 01-1.3 1.9z"/></svg></a>
+    <div><h2 id="spt"></h2><p id="spsub"></p><a class="btn green" id="spl" target="_blank" rel="noopener noreferrer"></a></div></section>
+  <!-- ===== SECTION 6: SPOTIFY PLAYLIST (HTML) — END ===== -->
+
+  <!-- ===== SECTION 7: AUDIO PLAYER (HTML) — START ===== -->
+  <section class="box lift au"><h2 id="aut"></h2><p id="ausub"></p><audio id="aud" controls preload="none"></audio>
+    <div class="row"><span></span><a class="btn" id="adl" href="#" download></a></div></section>
+  <!-- ===== SECTION 7: AUDIO PLAYER (HTML) — END ===== -->
+
+  <!-- ===== SECTION 8: BOTTOM NOTE (HTML) — START ===== -->
+  <p id="note"></p>
+  <!-- ===== SECTION 8: BOTTOM NOTE (HTML) — END ===== -->
+
+</div>
+</main>
+
+
+<!-- SCRIPT LOADER: config first, then main. Each tries js/<name> then <name> next to index.html. -->
+<script>
+(function(){
+  function load(names,cb){var i=0;(function next(){if(i>=names.length){cb(false);return}
+    var s=document.createElement("script");s.src=names[i++];s.async=false;
+    s.onload=function(){cb(true)};s.onerror=function(){s.remove();next()};document.body.appendChild(s)})()}
+  function fail(){document.body.innerHTML='<p style="font:16px/2 Tahoma,sans-serif;padding:32px;text-align:center;direction:rtl">فایل‌های <b>config.js</b> و <b>main.js</b> پیدا نشدند. پوشهٔ پروژه را (با فایل‌های js) در VS Code باز کنید.</p>'}
+  load(["js/config.js","config.js"],function(ok){ok?load(["js/main.js","main.js"],function(ok2){if(!ok2)fail()}):fail()});
+})();
+</script>
+</body>
+</html>
